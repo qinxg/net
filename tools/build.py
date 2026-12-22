@@ -175,7 +175,6 @@ def build(path):
         *("  - " + json.dumps(rule) for rule in mihomo + ["GEOIP,CN,DIRECT", "MATCH,Overseas"]),
     ])
     write("ios/config.conf", [sr, *phone_groups(), "", "[Rule]",
-                              "DOMAIN-SUFFIX,jiucai.net,TAILSCALE",
                               "IP-CIDR,192.168.124.0/24,TAILSCALE,no-resolve",
                               *rocket, "GEOIP,CN,DIRECT", "FINAL,Overseas"])
 

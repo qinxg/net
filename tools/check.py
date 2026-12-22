@@ -20,6 +20,7 @@ home = ip_network("192.168.124.0/24")
 general = sr[sr.index("[General]") + 1:sr.index("[Host]")]
 assert "dns-server = system" in general
 assert "use-local-host-item-for-proxy = true" in general
+assert "always-real-ip = jiucai.net, *.jiucai.net" in general
 hosts = sr[sr.index("[Host]") + 1:sr.index("[Proxy Group]")]
 assert sr.count("[Host]") == 1
 for name in ("jiucai.net", "ha.jiucai.net", "pve.jiucai.net"):
@@ -73,10 +74,10 @@ for node, expected in [
 
 assert sr.count("[Rule]") == 1
 sr = sr[sr.index("[Rule]") + 1:]
-assert sr[:2] == ["DOMAIN-SUFFIX,jiucai.net,TAILSCALE", f"IP-CIDR,{home},TAILSCALE,no-resolve"]
+assert sr[0] == f"IP-CIDR,{home},TAILSCALE,no-resolve"
 assert "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve" in sr
 assert all("TAILSCALE" not in rule and str(home) not in rule for rule in mh)
-sr = sr[2:]
+sr = sr[1:]
 shared = [rule for rule in mh if not rule.startswith("DOMAIN-REGEX,")]
 assert shared[:-1] == [rule.replace(RAW + "/", "").replace(".list,", ",") for rule in sr[:-1]]
 assert shared[-2:] == ["GEOIP,CN,DIRECT", "MATCH,Overseas"] and sr[-1] == "FINAL,Overseas"
