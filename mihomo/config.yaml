@@ -52,80 +52,80 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Local.list
-    path: ./providers/rule/NetworkRules-Local.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/Local.list
+    path: ./providers/rule/net-Local.list
     proxy: HK
     interval: 86400
   Finance:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Finance.list
-    path: ./providers/rule/NetworkRules-Finance.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/Finance.list
+    path: ./providers/rule/net-Finance.list
     proxy: HK
     interval: 86400
   Download:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Download.list
-    path: ./providers/rule/NetworkRules-Download.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/Download.list
+    path: ./providers/rule/net-Download.list
     proxy: HK
     interval: 86400
   OpenAI:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/OpenAI.list
-    path: ./providers/rule/NetworkRules-OpenAI.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/OpenAI.list
+    path: ./providers/rule/net-OpenAI.list
     proxy: HK
     interval: 86400
   Gemini:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Gemini.list
-    path: ./providers/rule/NetworkRules-Gemini.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/Gemini.list
+    path: ./providers/rule/net-Gemini.list
     proxy: HK
     interval: 86400
   GitHub:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/GitHub.list
-    path: ./providers/rule/NetworkRules-GitHub.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/GitHub.list
+    path: ./providers/rule/net-GitHub.list
     proxy: HK
     interval: 86400
   Media:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Media.list
-    path: ./providers/rule/NetworkRules-Media.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/Media.list
+    path: ./providers/rule/net-Media.list
     proxy: HK
     interval: 86400
   Office:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Office.list
-    path: ./providers/rule/NetworkRules-Office.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/Office.list
+    path: ./providers/rule/net-Office.list
     proxy: HK
     interval: 86400
   China:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/China.list
-    path: ./providers/rule/NetworkRules-China.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/China.list
+    path: ./providers/rule/net-China.list
     proxy: HK
     interval: 86400
   Google:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Google.list
-    path: ./providers/rule/NetworkRules-Google.list
+    url: https://raw.githubusercontent.com/qinxg/net/main/rules/Google.list
+    path: ./providers/rule/net-Google.list
     proxy: HK
     interval: 86400
 

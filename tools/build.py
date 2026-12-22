@@ -6,7 +6,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = "https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules"
+RAW = "https://raw.githubusercontent.com/qinxg/net/main/rules"
 SHA256 = "3f0a3587c23ad94855c839bf5429ffbd7aba752d14757f2ebc340cb262395624"
 # File, policy, GeoSite categories, extra suffixes. Earlier entries win.
 POLICY = [
@@ -103,7 +103,7 @@ def build(path):
         url = f"{RAW}/{name}.list"
         providers.extend([
             f"  {name}:", "    type: http", "    behavior: classical", "    format: text",
-            f"    url: {url}", f"    path: ./providers/rule/NetworkRules-{name}.list",
+            f"    url: {url}", f"    path: ./providers/rule/net-{name}.list",
             "    proxy: HK", "    interval: 86400",
         ])
         mihomo.append(f"RULE-SET,{name},{target}")

@@ -3,7 +3,7 @@ proxy-providers:
   A-Primary:
     type: http
     url: 'https://primary.invalid/replace-locally'
-    path: ./providers/proxy/NetworkRules-Primary.yaml
+    path: ./providers/proxy/net-Primary.yaml
     interval: 86400
     header:
       User-Agent: ['clash.meta']
@@ -12,7 +12,7 @@ proxy-providers:
   B-Backup:
     type: http
     url: 'https://backup.invalid/replace-locally'
-    path: ./providers/proxy/NetworkRules-Backup.yaml
+    path: ./providers/proxy/net-Backup.yaml
     interval: 86400
     header:
       User-Agent: ['v2rayN/9.99']

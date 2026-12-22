@@ -1,11 +1,11 @@
-# NetworkRules
+# net
 
 一套域名分类，两份按客户端生成的分流配置。手机配置包含回家用的内网网段。节点订阅、凭据和设备访问权限都由本地管理。导入前保留原配置，单独新增配置，完成本地设置后再决定是否启用。
 
 | 客户端 | 远程配置地址 | 还需在本地准备 |
 | --- | --- | --- |
-| Nikki / Mihomo | [config.yaml](https://raw.githubusercontent.com/qinxg/NetworkRules/main/mihomo/config.yaml) | 两个节点提供者、策略组选项、局域网接管范围和 DNS |
-| Shadowrocket | [config.conf](https://raw.githubusercontent.com/qinxg/NetworkRules/main/shadowrocket/config.conf) | 节点订阅、策略组选项、Tailscale 登录及按需连接 |
+| Nikki / Mihomo | [config.yaml](https://raw.githubusercontent.com/qinxg/net/main/mihomo/config.yaml) | 两个节点提供者、策略组选项、局域网接管范围和 DNS |
+| Shadowrocket | [config.conf](https://raw.githubusercontent.com/qinxg/net/main/shadowrocket/config.conf) | 节点订阅、策略组选项、Tailscale 登录及按需连接 |
 
 复制表中链接地址即可订阅。两端共用 [rules](rules) 里的文本清单。Mihomo 通过 HK 组下载清单，每 24 小时刷新。首次加载前先配好本地节点订阅，确保 HK 组有可用节点。Shadowrocket 按客户端的规则集更新设置刷新。新增分类、变更顺序或调整策略组时，还需刷新主配置。下载主配置需要能访问 raw.githubusercontent.com。
 
