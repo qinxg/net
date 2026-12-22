@@ -13,6 +13,6 @@
 !/mihomo/config.yaml
 !/mihomo/base.yaml
 !/mihomo/mixin.example.yaml
-!/shadowrocket/
-!/shadowrocket/config.conf
-!/shadowrocket/base.conf
+!/ios/
+!/ios/config.conf
+!/ios/base.conf

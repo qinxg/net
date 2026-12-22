@@ -11,8 +11,10 @@ def lines(file):
     return (ROOT / file).read_text(encoding="utf-8").splitlines()
 
 
+# Nikki checks for this key before merging local providers.
+assert 'proxies: []' in lines("mihomo/config.yaml")
 mh = [json.loads(line[4:]) for line in lines("mihomo/config.yaml") if line.startswith('  - "')]
-sr = lines("shadowrocket/config.conf")
+sr = lines("ios/config.conf")
 # The phone must capture the home subnet before any private-network bypass or DIRECT rule.
 home = ip_network("192.168.124.0/24")
 general = sr[sr.index("[General]") + 1:sr.index("[Proxy Group]")]

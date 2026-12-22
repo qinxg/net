@@ -107,17 +107,17 @@ def build(path):
             "    proxy: HK", "    interval: 86400",
         ])
         mihomo.append(f"RULE-SET,{name},{target}")
-        # Do not broaden regexes to shared CDN suffixes for Shadowrocket.
+        # Do not broaden regexes to shared CDN suffixes for iOS.
         mihomo.extend(f"DOMAIN-REGEX,{r},{target}" for r in sorted(regex))
         rocket.append(f"RULE-SET,{url},{target}")
         print(f"{name}: {len(rules)} shared, {len(regex)} Mihomo regex")
     mh = (ROOT / "mihomo/base.yaml").read_text(encoding="utf-8").rstrip()
-    sr = (ROOT / "shadowrocket/base.conf").read_text(encoding="utf-8").rstrip()
+    sr = (ROOT / "ios/base.conf").read_text(encoding="utf-8").rstrip()
     write("mihomo/config.yaml", [
         mh, "", "rule-providers:", *providers, "", "rules:",
         *("  - " + json.dumps(rule) for rule in mihomo + ["GEOIP,CN,DIRECT", "MATCH,HK"]),
     ])
-    write("shadowrocket/config.conf", [sr, *rocket, "GEOIP,CN,DIRECT", "FINAL,HK"])
+    write("ios/config.conf", [sr, *rocket, "GEOIP,CN,DIRECT", "FINAL,HK"])
 
 
 if __name__ == "__main__":

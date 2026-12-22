@@ -5,9 +5,9 @@
 | 客户端 | 远程配置地址 | 还需在本地准备 |
 | --- | --- | --- |
 | Nikki / Mihomo | [config.yaml](https://raw.githubusercontent.com/qinxg/net/main/mihomo/config.yaml) | 两个节点提供者、策略组选项、局域网接管范围和 DNS |
-| Shadowrocket | [config.conf](https://raw.githubusercontent.com/qinxg/net/main/shadowrocket/config.conf) | 节点订阅、策略组选项、Tailscale 登录及按需连接 |
+| iOS | [config.conf](https://raw.githubusercontent.com/qinxg/net/main/ios/config.conf) | 节点订阅、策略组选项、Tailscale 登录及按需连接 |
 
-复制表中链接地址即可订阅。两端共用 [rules](rules) 里的文本清单。Mihomo 通过 HK 组下载清单，每 24 小时刷新。首次加载前先配好本地节点订阅，确保 HK 组有可用节点。Shadowrocket 按客户端的规则集更新设置刷新。新增分类、变更顺序或调整策略组时，还需刷新主配置。下载主配置需要能访问 raw.githubusercontent.com。
+复制表中链接地址即可订阅。两端共用 [rules](rules) 里的文本清单。Mihomo 通过 HK 组下载清单，每 24 小时刷新。首次加载前先配好本地节点订阅，确保 HK 组有可用节点。iOS 按客户端的规则集更新设置刷新。新增分类、变更顺序或调整策略组时，还需刷新主配置。下载主配置需要能访问 raw.githubusercontent.com。
 
 ## 规则顺序
 
@@ -15,7 +15,7 @@
 
 | 顺序 | 范围 | 目标 |
 | --- | --- | --- |
-| 手机优先 | 仅 Shadowrocket 的家庭网段 `192.168.124.0/24` | TAILSCALE |
+| 手机优先 | 仅 iOS 的家庭网段 `192.168.124.0/24` | TAILSCALE |
 | 1 | 其余私有及本地地址、局域网域名、Tailscale 服务 | 直连 |
 | 2 | 国内银行、证券和行情 | 直连 |
 | 3 | 指定系统更新、Steam 内容、Google 下载和 GitHub 下载域名 | 直连 |
@@ -29,7 +29,7 @@
 | 11 | 客户端 GeoIP 判断为中国的地址 | 直连 |
 | 12 | 其余流量 | HK |
 
-共享清单包含精确域名和域名后缀。上游另有 16 处正则匹配，涉及 OpenAI 异步连接、流媒体和部分 CDN。仅 [Mihomo 规则](https://wiki.metacubex.one/config/rules/) 使用这些正则。Shadowrocket 继续按后续规则判断，避免将整个共享云域名划到同一地区。两端的 DNS 和 GeoIP 数据也可能导致结果不同。
+共享清单包含精确域名和域名后缀。上游另有 16 处正则匹配，涉及 OpenAI 异步连接、流媒体和部分 CDN。仅 [Mihomo 规则](https://wiki.metacubex.one/config/rules/) 使用这些正则。iOS 继续按后续规则判断，避免将整个共享云域名划到同一地区。两端的 DNS 和 GeoIP 数据也可能导致结果不同。
 
 ## Nikki
 
@@ -40,14 +40,12 @@
 
 参考 [Mihomo 规则集](https://wiki.metacubex.one/config/rule-providers/content/) 和 [策略组](https://wiki.metacubex.one/config/proxy-groups/)。
 
-## Shadowrocket
+## iOS
 
 1. 保留原配置和节点订阅。在「配置」中新添上表的远程配置。确认三个策略组能筛到节点，选择与网关对应的出口。
 2. 已添加过的手机需要更新一次主配置并重连。全局路由选「配置」，在「设置 → Tailscale」中登录并打开「使用 Tailscale 子网」。家里的子网路由须已获批准且账号有访问权限。
 3. 主配置已将 `192.168.124.0/24` 加入 TUN 包含路由，并将它交给首条 TAILSCALE 规则。TUN 旁路保留 `100.64.0.0/10`，不含 `192.168.0.0/16`。如果有本地扩展，检查合并后的旁路和规则顺序，避免覆盖。其余 `192.168.*.*` 仍走直连。
 4. 保留按需连接设置。在家庭 Wi-Fi 断开手机代理，外出再连接。切换时分别验证蜂窝网络回家访问和家庭 Wi-Fi 直连，失败时恢复原配置。
-
-参考 [Shadowrocket 手册](https://github.com/LOWERTOP/Shadowrocket/wiki/) 和 [策略组示例](https://github.com/LOWERTOP/Shadowrocket/blob/main/lazy_group.conf)。
 
 ## 维护和复验
 
@@ -57,12 +55,12 @@ flowchart LR
     C[分类和顺序] --> B
     B --> D[共享域名清单]
     B --> E[Mihomo 配置]
-    B --> F[Shadowrocket 配置]
+    B --> F[iOS 配置]
     E --> D
     F --> D
 ```
 
-分类、补充域名与优先级统一修改 [tools/build.py](tools/build.py) 中的 POLICY。客户端设置分别在 [mihomo/base.yaml](mihomo/base.yaml) 和 [shadowrocket/base.conf](shadowrocket/base.conf)。使用 Python 3.10+ 和 GitHub CLI 在仓库根目录执行以下命令。
+分类、补充域名与优先级统一修改 [tools/build.py](tools/build.py) 中的 POLICY。客户端设置分别在 [mihomo/base.yaml](mihomo/base.yaml) 和 [ios/base.conf](ios/base.conf)。使用 Python 3.10+ 和 GitHub CLI 在仓库根目录执行以下命令。
 
 ```powershell
 gh release download 202611262204 --repo Loyalsoldier/v2ray-rules-dat --pattern geosite.dat
