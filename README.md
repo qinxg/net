@@ -27,6 +27,7 @@
 | 8 | Apple、Microsoft | 直连 |
 | 9 | 国内域名、Google 中国服务 | 直连 |
 | 10 | 其余 Google 服务 | Overseas |
+| 仅 iOS | 前面未命中、解析到 `192.168.124.47/32` 的请求 | TAILSCALE |
 | 11 | 客户端 GeoIP 判断为中国的地址 | 直连 |
 | 12 | 其余流量 | Overseas |
 

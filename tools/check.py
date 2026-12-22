@@ -77,7 +77,9 @@ sr = sr[sr.index("[Rule]") + 1:]
 assert sr[0] == f"IP-CIDR,{home},TAILSCALE,no-resolve"
 assert "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve" in sr
 assert all("TAILSCALE" not in rule and str(home) not in rule for rule in mh)
-sr = sr[1:]
+assert sr[-3] == "IP-CIDR,192.168.124.47/32,TAILSCALE"
+# Compare shared rules after excluding the two iOS-only Tailscale entries.
+sr = sr[1:-3] + sr[-2:]
 shared = [rule for rule in mh if not rule.startswith("DOMAIN-REGEX,")]
 assert shared[:-1] == [rule.replace(RAW + "/", "").replace(".list,", ",") for rule in sr[:-1]]
 assert shared[-2:] == ["GEOIP,CN,DIRECT", "MATCH,Overseas"] and sr[-1] == "FINAL,Overseas"

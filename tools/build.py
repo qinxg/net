@@ -176,7 +176,8 @@ def build(path):
     ])
     write("ios/config.conf", [sr, *phone_groups(), "", "[Rule]",
                               "IP-CIDR,192.168.124.0/24,TAILSCALE,no-resolve",
-                              *rocket, "GEOIP,CN,DIRECT", "FINAL,Overseas"])
+                              *rocket, "IP-CIDR,192.168.124.47/32,TAILSCALE",
+                              "GEOIP,CN,DIRECT", "FINAL,Overseas"])
 
 
 if __name__ == "__main__":
