@@ -7,7 +7,7 @@
 | Nikki / Mihomo | [config.yaml](https://raw.githubusercontent.com/qinxg/NetworkRules/main/mihomo/config.yaml) | 两个节点提供者、策略组选项、局域网接管范围和 DNS |
 | Shadowrocket | [config.conf](https://raw.githubusercontent.com/qinxg/NetworkRules/main/shadowrocket/config.conf) | 节点订阅、策略组选项、回家规则及按需连接 |
 
-复制表中链接地址即可订阅。两端共用 [rules](rules) 里的文本清单。Mihomo 每 24 小时刷新清单。Shadowrocket 按客户端的规则集更新设置刷新。新增分类、变更顺序或调整策略组时，还需刷新主配置。首次加载需要能访问 raw.githubusercontent.com。
+复制表中链接地址即可订阅。两端共用 [rules](rules) 里的文本清单。Mihomo 通过 HK 组下载清单，每 24 小时刷新。首次加载前先配好本地节点订阅，确保 HK 组有可用节点。Shadowrocket 按客户端的规则集更新设置刷新。新增分类、变更顺序或调整策略组时，还需刷新主配置。下载主配置需要能访问 raw.githubusercontent.com。
 
 ## 规则顺序
 

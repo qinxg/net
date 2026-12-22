@@ -104,7 +104,7 @@ def build(path):
         providers.extend([
             f"  {name}:", "    type: http", "    behavior: classical", "    format: text",
             f"    url: {url}", f"    path: ./providers/rule/NetworkRules-{name}.list",
-            "    interval: 86400",
+            "    proxy: HK", "    interval: 86400",
         ])
         mihomo.append(f"RULE-SET,{name},{target}")
         # Do not broaden regexes to shared CDN suffixes for Shadowrocket.

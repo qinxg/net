@@ -30,6 +30,7 @@ for line in lines("mihomo/config.yaml"):
 assert dns == [(name, target) for name, target, _, _ in POLICY[:-1]]
 assert "  nameserver: ['https://1.1.1.1/dns-query#HK']" in lines("mihomo/config.yaml")
 
+assert lines("mihomo/config.yaml").count("    proxy: HK") == len(POLICY)
 rules = {}
 for name, _, _, _ in POLICY:
     url = f"{RAW}/{name}.list"

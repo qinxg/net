@@ -54,6 +54,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Local.list
     path: ./providers/rule/NetworkRules-Local.list
+    proxy: HK
     interval: 86400
   Finance:
     type: http
@@ -61,6 +62,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Finance.list
     path: ./providers/rule/NetworkRules-Finance.list
+    proxy: HK
     interval: 86400
   Download:
     type: http
@@ -68,6 +70,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Download.list
     path: ./providers/rule/NetworkRules-Download.list
+    proxy: HK
     interval: 86400
   OpenAI:
     type: http
@@ -75,6 +78,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/OpenAI.list
     path: ./providers/rule/NetworkRules-OpenAI.list
+    proxy: HK
     interval: 86400
   Gemini:
     type: http
@@ -82,6 +86,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Gemini.list
     path: ./providers/rule/NetworkRules-Gemini.list
+    proxy: HK
     interval: 86400
   GitHub:
     type: http
@@ -89,6 +94,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/GitHub.list
     path: ./providers/rule/NetworkRules-GitHub.list
+    proxy: HK
     interval: 86400
   Media:
     type: http
@@ -96,6 +102,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Media.list
     path: ./providers/rule/NetworkRules-Media.list
+    proxy: HK
     interval: 86400
   Office:
     type: http
@@ -103,6 +110,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Office.list
     path: ./providers/rule/NetworkRules-Office.list
+    proxy: HK
     interval: 86400
   China:
     type: http
@@ -110,6 +118,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/China.list
     path: ./providers/rule/NetworkRules-China.list
+    proxy: HK
     interval: 86400
   Google:
     type: http
@@ -117,6 +126,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/NetworkRules/main/rules/Google.list
     path: ./providers/rule/NetworkRules-Google.list
+    proxy: HK
     interval: 86400
 
 rules:
