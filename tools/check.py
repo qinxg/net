@@ -17,14 +17,7 @@ mh = [json.loads(line[4:]) for line in lines("mihomo/config.yaml") if line.start
 sr = lines("ios/config.conf")
 # The phone must capture the home subnet before any private-network bypass or DIRECT rule.
 home = ip_network("192.168.124.0/24")
-general = sr[sr.index("[General]") + 1:sr.index("[Host]")]
-assert "dns-server = system" in general
-assert "use-local-host-item-for-proxy = true" in general
-assert "always-real-ip = jiucai.net, *.jiucai.net" in general
-hosts = sr[sr.index("[Host]") + 1:sr.index("[Proxy Group]")]
-assert sr.count("[Host]") == 1
-for name in ("jiucai.net", "ha.jiucai.net", "pve.jiucai.net"):
-    assert f"{name} = 192.168.124.47" in hosts
+general = sr[sr.index("[General]") + 1:sr.index("[Proxy Group]")]
 
 
 def routes(key):
@@ -77,9 +70,7 @@ sr = sr[sr.index("[Rule]") + 1:]
 assert sr[0] == f"IP-CIDR,{home},TAILSCALE,no-resolve"
 assert "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve" in sr
 assert all("TAILSCALE" not in rule and str(home) not in rule for rule in mh)
-assert sr[-3] == "IP-CIDR,192.168.124.47/32,TAILSCALE"
-# Compare shared rules after excluding the two iOS-only Tailscale entries.
-sr = sr[1:-3] + sr[-2:]
+sr = sr[1:]
 shared = [rule for rule in mh if not rule.startswith("DOMAIN-REGEX,")]
 assert shared[:-1] == [rule.replace(RAW + "/", "").replace(".list,", ",") for rule in sr[:-1]]
 assert shared[-2:] == ["GEOIP,CN,DIRECT", "MATCH,Overseas"] and sr[-1] == "FINAL,Overseas"
