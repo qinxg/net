@@ -1,0 +1,18 @@
+# Only publish these files. Never stage providers or local overrides.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSES/
+!/LICENSES/*.txt
+!/tools/
+!/tools/*.py
+!/rules/
+!/rules/*.list
+!/mihomo/
+!/mihomo/config.yaml
+!/mihomo/base.yaml
+!/mihomo/mixin.example.yaml
+!/shadowrocket/
+!/shadowrocket/config.conf
+!/shadowrocket/base.conf

@@ -1,0 +1,48 @@
+# Nikki merges the private subscription providers locally. See mixin.example.yaml.
+mode: rule
+allow-lan: false
+log-level: warning
+ipv6: false
+redir-port: 7892
+tproxy-port: 7893
+profile:
+  store-selected: true
+sniffer:
+  enable: true
+  override-destination: true
+  sniff:
+    HTTP: {ports: [80, 8080-8880]}
+    TLS: {ports: [443, 8443]}
+    QUIC: {ports: [443]}
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: redir-host
+  proxy-server-nameserver: [223.5.5.5, 119.29.29.29]
+  direct-nameserver: [223.5.5.5, 119.29.29.29]
+  nameserver: ['https://1.1.1.1/dns-query#HK']
+  nameserver-policy:
+    'rule-set:Local,Finance,Download': [223.5.5.5, 119.29.29.29]
+    'rule-set:OpenAI': ['https://1.1.1.1/dns-query#JP']
+    'rule-set:Gemini': ['https://1.1.1.1/dns-query#US']
+    'rule-set:GitHub': ['https://1.1.1.1/dns-query#HK']
+    'rule-set:Media': ['https://1.1.1.1/dns-query#JP']
+    'rule-set:Office,China': [223.5.5.5, 119.29.29.29]
+
+proxy-groups:
+  - name: JP
+    type: select
+    include-all: true
+    filter: '(?i)日本|东京|東京|大阪|🇯🇵|Japan|Tokyo|Osaka|\bJP'
+    empty-fallback: REJECT
+  - name: US
+    type: select
+    include-all: true
+    filter: '(?i)美国|美國|洛杉矶|西雅图|🇺🇸|United States|\bUSA?\b|\bUS[0-9]'
+    empty-fallback: REJECT
+  - name: HK
+    type: select
+    include-all: true
+    filter: '(?i)香港|🇭🇰|Hong[ -]?Kong|\bHK'
+    empty-fallback: REJECT

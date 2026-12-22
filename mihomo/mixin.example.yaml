@@ -1,0 +1,20 @@
+# Copy only into Nikki's private mixin editor. Replace both URLs locally.
+proxy-providers:
+  A-Primary:
+    type: http
+    url: 'https://primary.invalid/replace-locally'
+    path: ./providers/proxy/NetworkRules-Primary.yaml
+    interval: 86400
+    header:
+      User-Agent: ['clash.meta']
+    override:
+      additional-prefix: 'A | '
+  B-Backup:
+    type: http
+    url: 'https://backup.invalid/replace-locally'
+    path: ./providers/proxy/NetworkRules-Backup.yaml
+    interval: 86400
+    header:
+      User-Agent: ['v2rayN/9.99']
+    override:
+      additional-prefix: 'B | '
