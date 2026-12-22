@@ -1,11 +1,11 @@
 # NetworkRules
 
-一套域名分类，两份按客户端生成的分流配置。节点订阅、凭据、家庭网段和设备访问权限都由本地管理。导入前保留原配置，单独新增配置，完成本地设置后再决定是否启用。
+一套域名分类，两份按客户端生成的分流配置。手机配置包含回家用的内网网段。节点订阅、凭据和设备访问权限都由本地管理。导入前保留原配置，单独新增配置，完成本地设置后再决定是否启用。
 
 | 客户端 | 远程配置地址 | 还需在本地准备 |
 | --- | --- | --- |
 | Nikki / Mihomo | [config.yaml](https://raw.githubusercontent.com/qinxg/NetworkRules/main/mihomo/config.yaml) | 两个节点提供者、策略组选项、局域网接管范围和 DNS |
-| Shadowrocket | [config.conf](https://raw.githubusercontent.com/qinxg/NetworkRules/main/shadowrocket/config.conf) | 节点订阅、策略组选项、回家规则及按需连接 |
+| Shadowrocket | [config.conf](https://raw.githubusercontent.com/qinxg/NetworkRules/main/shadowrocket/config.conf) | 节点订阅、策略组选项、Tailscale 登录及按需连接 |
 
 复制表中链接地址即可订阅。两端共用 [rules](rules) 里的文本清单。Mihomo 通过 HK 组下载清单，每 24 小时刷新。首次加载前先配好本地节点订阅，确保 HK 组有可用节点。Shadowrocket 按客户端的规则集更新设置刷新。新增分类、变更顺序或调整策略组时，还需刷新主配置。下载主配置需要能访问 raw.githubusercontent.com。
 
@@ -15,7 +15,8 @@
 
 | 顺序 | 范围 | 目标 |
 | --- | --- | --- |
-| 1 | 私有及本地地址、局域网域名、Tailscale 服务 | 直连 |
+| 手机优先 | 仅 Shadowrocket 的家庭网段 `192.168.124.0/24` | TAILSCALE |
+| 1 | 其余私有及本地地址、局域网域名、Tailscale 服务 | 直连 |
 | 2 | 国内银行、证券和行情 | 直连 |
 | 3 | 指定系统更新、Steam 内容、Google 下载和 GitHub 下载域名 | 直连 |
 | 4 | OpenAI、ChatGPT、Codex | JP |
@@ -42,8 +43,9 @@
 ## Shadowrocket
 
 1. 保留原配置和节点订阅。在「配置」中新添上表的远程配置。确认三个策略组能筛到节点，选择与网关对应的出口。
-2. 远程访问家庭网络时，在本地扩展配置保留内置 Tailscale 策略、家庭子网的包含路由和旁路例外。家庭子网走 Tailscale 的规则必须排在通用私网直连之前。检查合并后的实际顺序，避免旁路路由跳过该子网。
-3. 保留按需连接设置。在家庭 Wi-Fi 断开手机代理，外出再连接。切换时分别验证蜂窝网络回家访问和家庭 Wi-Fi 直连，失败时恢复原配置。
+2. 已添加过的手机需要更新一次主配置并重连。全局路由选「配置」，在「设置 → Tailscale」中登录并打开「使用 Tailscale 子网」。家里的子网路由须已获批准且账号有访问权限。
+3. 主配置已将 `192.168.124.0/24` 加入 TUN 包含路由，并将它交给首条 TAILSCALE 规则。TUN 旁路保留 `100.64.0.0/10`，不含 `192.168.0.0/16`。如果有本地扩展，检查合并后的旁路和规则顺序，避免覆盖。其余 `192.168.*.*` 仍走直连。
+4. 保留按需连接设置。在家庭 Wi-Fi 断开手机代理，外出再连接。切换时分别验证蜂窝网络回家访问和家庭 Wi-Fi 直连，失败时恢复原配置。
 
 参考 [Shadowrocket 手册](https://github.com/LOWERTOP/Shadowrocket/wiki/) 和 [策略组示例](https://github.com/LOWERTOP/Shadowrocket/blob/main/lazy_group.conf)。
 

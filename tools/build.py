@@ -76,7 +76,7 @@ def write(relative, lines):
 
 def build(path):
     sites = load_geosite(path)
-    # Standard private ranges only. Private VPN routes take priority in the local phone extension.
+    # The phone template puts the Tailscale subnet before these shared direct routes.
     private = [
         f"IP-CIDR,{cidr},DIRECT,no-resolve"
         for cidr in ("10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16",
@@ -117,7 +117,7 @@ def build(path):
         mh, "", "rule-providers:", *providers, "", "rules:",
         *("  - " + json.dumps(rule) for rule in mihomo + ["GEOIP,CN,DIRECT", "MATCH,HK"]),
     ])
-    write("shadowrocket/config.conf", [sr, "", "[Rule]", *rocket, "GEOIP,CN,DIRECT", "FINAL,HK"])
+    write("shadowrocket/config.conf", [sr, *rocket, "GEOIP,CN,DIRECT", "FINAL,HK"])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """Check shared list syntax, ordered profile references and representative domain matches."""
+from ipaddress import ip_network
 from pathlib import Path
 import json
 import re
@@ -12,7 +13,26 @@ def lines(file):
 
 mh = [json.loads(line[4:]) for line in lines("mihomo/config.yaml") if line.startswith('  - "')]
 sr = lines("shadowrocket/config.conf")
+# The phone must capture the home subnet before any private-network bypass or DIRECT rule.
+home = ip_network("192.168.124.0/24")
+general = sr[sr.index("[General]") + 1:sr.index("[Proxy Group]")]
+
+
+def routes(key):
+    value, = [line.split("=", 1)[1] for line in general if line.startswith(key + " =")]
+    return [ip_network(entry.strip()) for entry in value.split(",")]
+
+
+assert routes("tun-included-routes") == [home]
+excluded = routes("tun-excluded-routes")
+assert not any(home.overlaps(route) for route in excluded)
+assert ip_network("100.64.0.0/10") in excluded
+assert sr.count("[Rule]") == 1
 sr = sr[sr.index("[Rule]") + 1:]
+assert sr[0] == f"IP-CIDR,{home},TAILSCALE,no-resolve"
+assert "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve" in sr
+assert all("TAILSCALE" not in rule and str(home) not in rule for rule in mh)
+sr = sr[1:]
 shared = [rule for rule in mh if not rule.startswith("DOMAIN-REGEX,")]
 assert shared[:-1] == [rule.replace(RAW + "/", "").replace(".list,", ",") for rule in sr[:-1]]
 assert shared[-2:] == ["GEOIP,CN,DIRECT", "MATCH,HK"] and sr[-1] == "FINAL,HK"
