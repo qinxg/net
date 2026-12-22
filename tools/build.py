@@ -21,12 +21,61 @@ POLICY = [
      "objects.githubusercontent.com"),
     ("OpenAI", "JP", "openai", "openai.com chatgpt.com oaistatic.com oaiusercontent.com"),
     ("Gemini", "US", "google-gemini", "gemini.google.com generativelanguage.googleapis.com aistudio.google.com"),
-    ("GitHub", "HK", "github", "github.com githubusercontent.com githubassets.com githubcopilot.com"),
+    ("GitHub", "Overseas", "github", "github.com githubusercontent.com githubassets.com githubcopilot.com"),
     ("Media", "JP", "youtube netflix disney", "googlevideo.com ytimg.com"),
     ("Office", "DIRECT", "apple microsoft", ""),
     ("China", "DIRECT", "cn google-cn", "cn"),
-    ("Google", "HK", "google", "gstatic.com"),
+    ("Google", "Overseas", "google", "gstatic.com"),
 ]
+
+# Inline exceptions precede the shared lists so existing clients keep direct downloads.
+OVERRIDES = {
+    "Download": ("Files", "dl.google.com release-assets.githubusercontent.com objects.githubusercontent.com"),
+    "OpenAI": ("GPT", "chatgpt.com openai.com chat.com oaistatic.com oaiusercontent.com chatgpt.livekit.cloud"),
+}
+NORMAL = r"(?:[0-4](?:\.\d+)?|5(?:\.0+)?)"
+EMERGENCY = r"(?:5\.\d*[1-9]\d*|(?:[6-9]|1[0-7])(?:\.\d+)?|18(?:\.0+)?)"
+FILES = r"(?i)^(?!.*(?:免费|待修复|ipv6)).*下载专用\s*\|\s*x0\.01$"
+REGIONS = {"GPT": "日本", "JP": "日本", "US": "美国", "Overseas": r"[^ |]+"}
+
+
+def node_filter(region, rate=NORMAL, unmarked=True):
+    # Both raw phone names and the router's locally prefixed names are supported.
+    optional = "?" if unmarked else ""
+    return (r"(?i)^(?!.*(?:下载|免费|待修复|ipv6))"
+            rf"(?:.*{region}S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x{rate}){optional}$"
+            rf"|.*{region}\d+-{rate}x(?:\s*\||$))")
+
+
+def router_groups():
+    groups = ["proxy-groups:"]
+    for name, region in REGIONS.items():
+        rate = f"(?:{NORMAL}|{EMERGENCY})" if name == "GPT" else NORMAL
+        for hidden in (False, True):
+            groups.extend([
+                "  - name: " + name + ("-Auto" if hidden else ""),
+                "    type: select",
+                "    hidden: true" if hidden else f"    proxies: [{name}-Auto]",
+                "    include-all: true",
+                f"    filter: '{node_filter(region, rate)}'",
+                "    empty-fallback: REJECT",
+            ])
+    return groups + [
+        "  - name: Files", "    type: select", "    proxies: [DIRECT]",
+        "    include-all: true", f"    filter: '{FILES}'",
+    ]
+
+
+def phone_groups():
+    groups = ["GPT = select,GPT-Auto,GPT-Emergency,select=0",
+              "GPT-Emergency = select,policy-regex-filter=" + node_filter("日本", EMERGENCY, False)]
+    for name, region in REGIONS.items():
+        group = "GPT-Auto" if name == "GPT" else name
+        url = "https://chatgpt.com/robots.txt" if name == "GPT" else "https://www.gstatic.com/generate_204"
+        groups.append(f"{group} = url-test,policy-regex-filter={node_filter(region)},"
+                      f"interval=300,tolerance=80,timeout=5,url={url}")
+    return groups + ["Files = select,DIRECT,Files-Line,select=0",
+                     "Files-Line = select,policy-regex-filter=" + FILES]
 
 
 def fields(data):
@@ -104,20 +153,30 @@ def build(path):
         providers.extend([
             f"  {name}:", "    type: http", "    behavior: classical", "    format: text",
             f"    url: {url}", f"    path: ./providers/rule/net-{name}.list",
-            "    proxy: HK", "    interval: 86400",
+            "    proxy: Overseas", "    interval: 86400",
         ])
+        if name in OVERRIDES:
+            group, suffixes = OVERRIDES[name]
+            for domain in suffixes.split():
+                rule = f"DOMAIN-SUFFIX,{domain},{group}"
+                mihomo.append(rule)
+                rocket.append(rule)
         mihomo.append(f"RULE-SET,{name},{target}")
         # Do not broaden regexes to shared CDN suffixes for iOS.
-        mihomo.extend(f"DOMAIN-REGEX,{r},{target}" for r in sorted(regex))
+        for r in sorted(regex):
+            group = "GPT" if name == "OpenAI" and r.startswith("^chatgpt-") else target
+            mihomo.append(f"DOMAIN-REGEX,{r},{group}")
         rocket.append(f"RULE-SET,{url},{target}")
         print(f"{name}: {len(rules)} shared, {len(regex)} Mihomo regex")
     mh = (ROOT / "mihomo/base.yaml").read_text(encoding="utf-8").rstrip()
     sr = (ROOT / "ios/base.conf").read_text(encoding="utf-8").rstrip()
     write("mihomo/config.yaml", [
-        mh, "", "rule-providers:", *providers, "", "rules:",
-        *("  - " + json.dumps(rule) for rule in mihomo + ["GEOIP,CN,DIRECT", "MATCH,HK"]),
+        mh, *router_groups(), "", "rule-providers:", *providers, "", "rules:",
+        *("  - " + json.dumps(rule) for rule in mihomo + ["GEOIP,CN,DIRECT", "MATCH,Overseas"]),
     ])
-    write("ios/config.conf", [sr, *rocket, "GEOIP,CN,DIRECT", "FINAL,HK"])
+    write("ios/config.conf", [sr, *phone_groups(), "", "[Rule]",
+                              "IP-CIDR,192.168.124.0/24,TAILSCALE,no-resolve",
+                              *rocket, "GEOIP,CN,DIRECT", "FINAL,Overseas"])
 
 
 if __name__ == "__main__":

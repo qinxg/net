@@ -13,6 +13,7 @@
 !/mihomo/config.yaml
 !/mihomo/base.yaml
 !/mihomo/mixin.example.yaml
+!/mihomo/choose.uc
 !/ios/
 !/ios/config.conf
 !/ios/base.conf

@@ -21,32 +21,70 @@ dns:
   enhanced-mode: redir-host
   proxy-server-nameserver: [223.5.5.5, 119.29.29.29]
   direct-nameserver: [223.5.5.5, 119.29.29.29]
-  nameserver: ['https://1.1.1.1/dns-query#HK']
+  nameserver: ['https://1.1.1.1/dns-query#Overseas']
   nameserver-policy:
     'rule-set:Local,Finance,Download': [223.5.5.5, 119.29.29.29]
-    'rule-set:OpenAI': ['https://1.1.1.1/dns-query#JP']
+    'rule-set:OpenAI': ['https://1.1.1.1/dns-query#GPT']
     'rule-set:Gemini': ['https://1.1.1.1/dns-query#US']
-    'rule-set:GitHub': ['https://1.1.1.1/dns-query#HK']
+    'rule-set:GitHub': ['https://1.1.1.1/dns-query#Overseas']
     'rule-set:Media': ['https://1.1.1.1/dns-query#JP']
     'rule-set:Office,China': [223.5.5.5, 119.29.29.29]
 
 proxies: []
 proxy-groups:
+  - name: GPT
+    type: select
+    proxies: [GPT-Auto]
+    include-all: true
+    filter: '(?i)^(?!.*(?:下载|免费|待修复|ipv6))(?:.*日本S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x(?:(?:[0-4](?:\.\d+)?|5(?:\.0+)?)|(?:5\.\d*[1-9]\d*|(?:[6-9]|1[0-7])(?:\.\d+)?|18(?:\.0+)?)))?$|.*日本\d+-(?:(?:[0-4](?:\.\d+)?|5(?:\.0+)?)|(?:5\.\d*[1-9]\d*|(?:[6-9]|1[0-7])(?:\.\d+)?|18(?:\.0+)?))x(?:\s*\||$))'
+    empty-fallback: REJECT
+  - name: GPT-Auto
+    type: select
+    hidden: true
+    include-all: true
+    filter: '(?i)^(?!.*(?:下载|免费|待修复|ipv6))(?:.*日本S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x(?:(?:[0-4](?:\.\d+)?|5(?:\.0+)?)|(?:5\.\d*[1-9]\d*|(?:[6-9]|1[0-7])(?:\.\d+)?|18(?:\.0+)?)))?$|.*日本\d+-(?:(?:[0-4](?:\.\d+)?|5(?:\.0+)?)|(?:5\.\d*[1-9]\d*|(?:[6-9]|1[0-7])(?:\.\d+)?|18(?:\.0+)?))x(?:\s*\||$))'
+    empty-fallback: REJECT
   - name: JP
     type: select
+    proxies: [JP-Auto]
     include-all: true
-    filter: '(?i)日本|东京|東京|大阪|🇯🇵|Japan|Tokyo|Osaka|\bJP'
+    filter: '(?i)^(?!.*(?:下载|免费|待修复|ipv6))(?:.*日本S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x(?:[0-4](?:\.\d+)?|5(?:\.0+)?))?$|.*日本\d+-(?:[0-4](?:\.\d+)?|5(?:\.0+)?)x(?:\s*\||$))'
+    empty-fallback: REJECT
+  - name: JP-Auto
+    type: select
+    hidden: true
+    include-all: true
+    filter: '(?i)^(?!.*(?:下载|免费|待修复|ipv6))(?:.*日本S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x(?:[0-4](?:\.\d+)?|5(?:\.0+)?))?$|.*日本\d+-(?:[0-4](?:\.\d+)?|5(?:\.0+)?)x(?:\s*\||$))'
     empty-fallback: REJECT
   - name: US
     type: select
+    proxies: [US-Auto]
     include-all: true
-    filter: '(?i)美国|美國|洛杉矶|西雅图|🇺🇸|United States|\bUSA?\b|\bUS[0-9]'
+    filter: '(?i)^(?!.*(?:下载|免费|待修复|ipv6))(?:.*美国S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x(?:[0-4](?:\.\d+)?|5(?:\.0+)?))?$|.*美国\d+-(?:[0-4](?:\.\d+)?|5(?:\.0+)?)x(?:\s*\||$))'
     empty-fallback: REJECT
-  - name: HK
+  - name: US-Auto
     type: select
+    hidden: true
     include-all: true
-    filter: '(?i)香港|🇭🇰|Hong[ -]?Kong|\bHK'
+    filter: '(?i)^(?!.*(?:下载|免费|待修复|ipv6))(?:.*美国S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x(?:[0-4](?:\.\d+)?|5(?:\.0+)?))?$|.*美国\d+-(?:[0-4](?:\.\d+)?|5(?:\.0+)?)x(?:\s*\||$))'
     empty-fallback: REJECT
+  - name: Overseas
+    type: select
+    proxies: [Overseas-Auto]
+    include-all: true
+    filter: '(?i)^(?!.*(?:下载|免费|待修复|ipv6))(?:.*[^ |]+S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x(?:[0-4](?:\.\d+)?|5(?:\.0+)?))?$|.*[^ |]+\d+-(?:[0-4](?:\.\d+)?|5(?:\.0+)?)x(?:\s*\||$))'
+    empty-fallback: REJECT
+  - name: Overseas-Auto
+    type: select
+    hidden: true
+    include-all: true
+    filter: '(?i)^(?!.*(?:下载|免费|待修复|ipv6))(?:.*[^ |]+S\d+(?:\s*\|\s*IEPL)?(?:\s*\|\s*x(?:[0-4](?:\.\d+)?|5(?:\.0+)?))?$|.*[^ |]+\d+-(?:[0-4](?:\.\d+)?|5(?:\.0+)?)x(?:\s*\||$))'
+    empty-fallback: REJECT
+  - name: Files
+    type: select
+    proxies: [DIRECT]
+    include-all: true
+    filter: '(?i)^(?!.*(?:免费|待修复|ipv6)).*下载专用\s*\|\s*x0\.01$'
 
 rule-providers:
   Local:
@@ -55,7 +93,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/Local.list
     path: ./providers/rule/net-Local.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   Finance:
     type: http
@@ -63,7 +101,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/Finance.list
     path: ./providers/rule/net-Finance.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   Download:
     type: http
@@ -71,7 +109,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/Download.list
     path: ./providers/rule/net-Download.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   OpenAI:
     type: http
@@ -79,7 +117,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/OpenAI.list
     path: ./providers/rule/net-OpenAI.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   Gemini:
     type: http
@@ -87,7 +125,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/Gemini.list
     path: ./providers/rule/net-Gemini.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   GitHub:
     type: http
@@ -95,7 +133,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/GitHub.list
     path: ./providers/rule/net-GitHub.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   Media:
     type: http
@@ -103,7 +141,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/Media.list
     path: ./providers/rule/net-Media.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   Office:
     type: http
@@ -111,7 +149,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/Office.list
     path: ./providers/rule/net-Office.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   China:
     type: http
@@ -119,7 +157,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/China.list
     path: ./providers/rule/net-China.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
   Google:
     type: http
@@ -127,7 +165,7 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/qinxg/net/main/rules/Google.list
     path: ./providers/rule/net-Google.list
-    proxy: HK
+    proxy: Overseas
     interval: 86400
 
 rules:
@@ -144,11 +182,20 @@ rules:
   - "IP-CIDR6,ff00::/8,DIRECT,no-resolve"
   - "RULE-SET,Local,DIRECT"
   - "RULE-SET,Finance,DIRECT"
+  - "DOMAIN-SUFFIX,dl.google.com,Files"
+  - "DOMAIN-SUFFIX,release-assets.githubusercontent.com,Files"
+  - "DOMAIN-SUFFIX,objects.githubusercontent.com,Files"
   - "RULE-SET,Download,DIRECT"
+  - "DOMAIN-SUFFIX,chatgpt.com,GPT"
+  - "DOMAIN-SUFFIX,openai.com,GPT"
+  - "DOMAIN-SUFFIX,chat.com,GPT"
+  - "DOMAIN-SUFFIX,oaistatic.com,GPT"
+  - "DOMAIN-SUFFIX,oaiusercontent.com,GPT"
+  - "DOMAIN-SUFFIX,chatgpt.livekit.cloud,GPT"
   - "RULE-SET,OpenAI,JP"
-  - "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$,JP"
+  - "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$,GPT"
   - "RULE-SET,Gemini,US"
-  - "RULE-SET,GitHub,HK"
+  - "RULE-SET,GitHub,Overseas"
   - "RULE-SET,Media,JP"
   - "DOMAIN-REGEX,(^|\\.)apiproxy-device-prod-nlb-.+\\.amazonaws\\.com$,JP"
   - "DOMAIN-REGEX,(^|\\.)apiproxy-website-nlb-prod-.+\\.amazonaws\\.com$,JP"
@@ -165,8 +212,8 @@ rules:
   - "DOMAIN-REGEX,^epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com$,DIRECT"
   - "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$,DIRECT"
   - "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$,DIRECT"
-  - "RULE-SET,Google,HK"
-  - "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$,HK"
-  - "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$,HK"
+  - "RULE-SET,Google,Overseas"
+  - "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$,Overseas"
+  - "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$,Overseas"
   - "GEOIP,CN,DIRECT"
-  - "MATCH,HK"
+  - "MATCH,Overseas"

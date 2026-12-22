@@ -21,29 +21,13 @@ dns:
   enhanced-mode: redir-host
   proxy-server-nameserver: [223.5.5.5, 119.29.29.29]
   direct-nameserver: [223.5.5.5, 119.29.29.29]
-  nameserver: ['https://1.1.1.1/dns-query#HK']
+  nameserver: ['https://1.1.1.1/dns-query#Overseas']
   nameserver-policy:
     'rule-set:Local,Finance,Download': [223.5.5.5, 119.29.29.29]
-    'rule-set:OpenAI': ['https://1.1.1.1/dns-query#JP']
+    'rule-set:OpenAI': ['https://1.1.1.1/dns-query#GPT']
     'rule-set:Gemini': ['https://1.1.1.1/dns-query#US']
-    'rule-set:GitHub': ['https://1.1.1.1/dns-query#HK']
+    'rule-set:GitHub': ['https://1.1.1.1/dns-query#Overseas']
     'rule-set:Media': ['https://1.1.1.1/dns-query#JP']
     'rule-set:Office,China': [223.5.5.5, 119.29.29.29]
 
 proxies: []
-proxy-groups:
-  - name: JP
-    type: select
-    include-all: true
-    filter: '(?i)日本|东京|東京|大阪|🇯🇵|Japan|Tokyo|Osaka|\bJP'
-    empty-fallback: REJECT
-  - name: US
-    type: select
-    include-all: true
-    filter: '(?i)美国|美國|洛杉矶|西雅图|🇺🇸|United States|\bUSA?\b|\bUS[0-9]'
-    empty-fallback: REJECT
-  - name: HK
-    type: select
-    include-all: true
-    filter: '(?i)香港|🇭🇰|Hong[ -]?Kong|\bHK'
-    empty-fallback: REJECT
