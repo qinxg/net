@@ -2,6 +2,7 @@
 proxy-providers:
   A-Primary:
     type: http
+    proxy: DIRECT
     url: 'https://primary.invalid/replace-locally'
     path: ./providers/proxy/net-Primary.yaml
     interval: 86400
@@ -11,6 +12,7 @@ proxy-providers:
       additional-prefix: 'A | '
   B-Backup:
     type: http
+    proxy: DIRECT
     url: 'https://backup.invalid/replace-locally'
     path: ./providers/proxy/net-Backup.yaml
     interval: 86400
